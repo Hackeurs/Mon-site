@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Araham Book Shop</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <img src="./../IMAGE/logo.png" alt="Logo">
+    </div>
+    <nav class="main-menu">
+      <ul id="menu">
+        <!-- Séparé Accueil -->
+        <li><a href="#accueil">Accueil</a></li>
+        <hr>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#categories">Catégories</a></li>
+        <li><a href="#apropos">À propos</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="user-menu">
+      <a href="#compteSection"><i class="fa fa-user"></i></a>
+      <a href="#panierSection"><i class="fa fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+    </div>
+    <div class="menu-toggle" id="menu-toggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="accueil" class="hero">
+  <div class="container row">
+    <div class="col-2">
+      <h1>Donnez un nouveau style à votre vie avec Jésus-Christ !</h1>
+      <p>Le succès n’est pas une question de grandeur.<br>Avec Jésus, tout devient possible.</p>
+      <a href="#produits" class="btn">Explorez maintenant &#8594;</a>
+    </div>
+    <div class="col-2">
+      <img src="./../IMAGE/téléchargement 9).jpeg" alt="">
+
+
+
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATEGORIES ===== -->
+<section id="categories" class="categories">
+  <div class="container">
+    <h2>Catégories Vedettes</h2>
+    <div class="row">
+      <button class="filterBtn" data-cat="all">Tout</button>
+      <button class="filterBtn" data-cat="Bibles">Bibles</button>
+      <button class="filterBtn" data-cat="Livres">Livres Chrétiens</button>
+      <button class="filterBtn" data-cat="Accessoires">Accessoires</button>
+      <button class="filterBtn" data-cat="Bande animées"> Bande animeés</button>
+      <button class="filterBtn" data-cat="Cantiques">Cantiques</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRODUITS ===== -->
+<section id="produits" class="featured-products">
+  <div class="container">
+    <h2>Nos Derniers Produits</h2>
+    <input type="text" id="searchBar" placeholder="Rechercher un produit...">
+    <div class="row" id="productList"></div>
+  </div>
+</section>
+<section id="apropos" class="about">
+    <div class="container">
+        <h2>A propos de nous</h2>
+        <p>Abraham Book Shop est une librairie Chrétiens dediée à fournir des Bibles, des Chant de vitoires et des Accessoires de qualité pour accompagner
+            votre foi au quotidien
+        </p>
+        <p> Localisation : Marché De PK12 <br>
+            Quatier : Dog hem
+        </p>
+    </div>
+</section>
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Contactez-nous</h2>
+        <p>Email : barnabasabraham019@gmail.com</p>
+        <p>Télephone-Whatsapp : +237 6 78 65 29 33</p>
+        <p>Adresse : Douala, Cameroun</p>
+    </div>
+</section>
+<!-- ===== PANIER ===== -->
+<section id="panierSection">
+  <div class="container">
+    <h2>Mon Panier</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-total" id="cartTotal"><h3>Total : 0 FCFA</h3></div>
+  </div>
+</section>
+
+<!-- ===== FORMULAIRE DE COMMANDE ===== -->
+<section id="formulaireSection" style="display:none;">
+  <div class="container">
+    <h2>Informations de livraison</h2>
+    <form id="orderForm">
+      <label>Nom complet :</label>
+      <input type="text" id="fullName" required><br><br>
+
+      <label>Email :</label>
+      <input type="email" id="email" required><br><br>
+
+      <label>Téléphone :</label>
+      <input type="tel" id="phone" required><br><br>
+
+      <label>Adresse de livraison :</label>
+      <textarea id="address" required></textarea><br><br>
+
+      <label>Mode de paiement :</label>
+      <select id="paymentMethod" required>
+        <option value="livraison">Paiement à la livraison</option>
+        <option value="mobile">Mobile Money</option>
+        <option value="carte">Carte bancaire</option>
+        <option value="orange">Orange Money</option>
+      </select><br><br>
+
+      <button type="submit">Valider la commande</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== CONFIRMATION DE COMMANDE ===== -->
+<section id="commandeSection" style="display:none;">
+  <div class="container">
+    <h2>Confirmation de la commande</h2>
+    <p id="orderSummary"></p>
+    <p><strong>Merci pour votre commande !</strong><br>Vous recevrez un email de confirmation bientôt.</p>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <p>&copy; 2025 Araham Book Shop - Tous droits réservés</p>
+    <div class="socials">
+      <a href="#"><i class="fab fa-facebook"></i></a>
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== SCRIPT JS ===== -->
+<script>
+const menuToggle = document.getElementById('menu-toggle');
+const menu = document.getElementById('menu');
+menuToggle.addEventListener('click', () => menu.classList.toggle('active'));
+
+const products = [
+  {id:1,name:"Bible en or avec onglet format 065",category:"Bibles",price:19000,img:"./../IMAGE/bible.jpeg"},
+  {id:2,name:"Chant De Vitoire Catonne",category:"Cantiques",price:1200,img:"./../IMAGE/téléchargement (7).jpeg"},
+  {id:3,name:"La sainte bible Grand format cartone",category:"Bibles",price:7000,img:"./../IMAGE/téléchargement (8).jpeg"},
+  {id:4,name:"Louis secong 21 ",category:"Bibles",price:3000,img:"./../IMAGE/téléchargement (9).jpeg"},
+  {id:5,name:"Holy Bible vers king james",category:"Bibles",price:7000,img:"./../IMAGE/téléchargement (10).jpeg"},
+  {id:6,name:"La saint bible 034 avec reference ",category:"Bibles",price:6000,img:"./../IMAGE/téléchargement (2).jpeg"},
+  {id:7,name:"La sainte bible vers king james",category:"Bibles",price:7000,img:"./../IMAGE/téléchargement (4).jpeg"},
+  {id:8,name:"Bible d' thompson",category:"Bibles",price:26500,img:"./../IMAGE/téléchargement (6).jpeg"},
+  {id:9,name:"Bible d'étude",category:"Bibles",price:7000,img:"./../IMAGE/téléchargement (8).jpeg"},
+  {id:10,name:"Les langage de l amour ",category:"Livres",price:6500,img:"./../IMAGE/images (2).jpeg"},
+  {id:11,name:"lE SUCCES dans le mariage",category:"Livres",price:3000,img:"./../IMAGE/images (3).jpeg"},
+  {id:12,name:"Ce que j aurais aime savoir avant de me marie",category:"Livres",price:5000,img:"./../IMAGE/images (4).jpeg"},
+  {id:13,name:"PAROLE DE vie moyen format",category:"Bibles",price:10000,img:"./../IMAGE/images (5).jpeg"},
+  {id:14,name:"Le chemin de la priere vitorieuse",category:"Livres",price:3000,img:"./../IMAGE/images (6).jpeg"},
+  {id:15,name:"Délivrance de la depression",category:"Livres",price:5000,img:"./../IMAGE/images (7).jpeg"},
+  {id:16,name:"lA BIBLE du semeur le nouveau testament",category:"Bibles",price:7500,img:"./../IMAGE/image 14.jpg"},
+  {id:17,name:"le chemin de la santification",category:"Livres",price:4000,img:"./../IMAGE/image 15.jpg"},
+  {id:18,name:"Le chemin de la vie",category:"Livres",price:3000,img:"./../IMAGE/images (9).jpeg"},
+  {id:19,name:"Holy bible NIV couverture cartonne",category:"Bibles",price:7500,img:"./../IMAGE/images (10).jpeg"},
+  {id:20,name:"Children's bible story",category:"Livres",price:2500,img:"./../IMAGE/images (11).jpeg"},
+  {id:21,name:"THE HOY bible Grand format",category:"Bibles",price:3000,img:"./../IMAGE/images (12).jpeg"},
+  {id:22,name:"couverture de bible 080",category:"Accessoires",price:2500,img:"./../IMAGE/images (13).jpeg"},
+  {id:23,name:"my 100 best-loved bible stories",category:"Bande animées",price:5000,img:"./../IMAGE/image 18.jpeg"},
+  {id:24,name:"ECOUTE LA BIBLE vol 2",category:"Bande animées",price:1500,img:"./../IMAGE/image 17.jpeg"},
+  {id:25,name:"Ecoute la bible vol 3",category:"Bande animées",price:1500,img:"./../IMAGE/image 16.jpeg"},
+  {id:26,name:"La parole de DIEU et le discrenement spirituel",category:"Bibles",price:1500,img:"./../IMAGE/image 19.jpeg"}, 
+  {id:27,name:"My frist handy bible",category:"Bande animées",price:5000,img:"./../IMAGE/téléchargement 34.jpeg"},
+  {id:28,name:"mY treasured bible",category:"Bande animées",price:5000,img:"./../IMAGE/téléchargement 35.jpeg"},
+  {id:29,name:"The carry Along bible ",category:"Bible animées",price:2500,img:"./../IMAGE/images 23.jpeg"},
+  {id:30,name:"La saint de bible Dray",category:"Bibles",price:4000,img:"./../IMAGE/images 20.jpeg"},
+  {id:31,name:"Guide de prière",category:"Bibles",price:3000,img:"./../IMAGE/téléchargement (10).jpeg"},
+  {id:32,name:"Ecoute La bible N-1",category:"Bande animées",price:1500,img:"./../IMAGE/images 21.jpeg"},
+  {id:33,name:"Saint bible ",category:"Bibles",price:2500,img:"./../IMAGE/images 22.jpeg"},
+  {id:34,name:"Kalate Zambe ",category:"Bibles",price:6000,img:"./../IMAGE/image 24.jpg"},
+  
+  
+  
+];
+
+const productList = document.getElementById('productList');
+function displayProducts(items){
+  productList.innerHTML = '';
+  items.forEach(p=>{
+    productList.innerHTML += `
+      <div class="col-4">
+        <img src="${p.img}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>${p.price} FCFA</p>
+        <button onclick="addToCart(${p.id})">Ajouter au panier</button>
+      </div>
+    `;
+  });
+}
+
+displayProducts(products);
+
+const filterBtns = document.querySelectorAll('.filterBtn');
+filterBtns.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const cat = btn.dataset.cat;
+    if(cat==="all") displayProducts(products);
+    else displayProducts(products.filter(p=>p.category===cat));
+  });
+});
+
+let cart=[];
+function addToCart(id){
+  const product = products.find(p=>p.id===id);
+  if(product){ cart.push(product); updateCart(); alert(`${product.name} ajouté au panier !`); }
+}
+
+function updateCart(){
+  const cartItems = document.getElementById('cartItems');
+  const cartCount = document.getElementById('cartCount');
+  const cartTotal = document.getElementById('cartTotal');
+
+  cartItems.innerHTML='';
+  let total=0;
+  cart.forEach((item,index)=>{
+    total+=item.price;
+    cartItems.innerHTML += `<div class="cart-item">${item.name} - ${item.price} FCFA <button onclick="removeFromCart(${index})">Supprimer</button></div>`;
+  });
+  cartCount.innerText = cart.length;
+  cartTotal.innerHTML = `<h3>Total : ${total} FCFA</h3><button id="checkoutBtn">Passer la commande</button>`;
+
+  document.getElementById("checkoutBtn").addEventListener("click",afficherFormulaire);
+}
+
+function removeFromCart(index){
+  cart.splice(index,1);
+  updateCart();
+}
+
+function afficherFormulaire(){
+  if(cart.length===0){ alert("Votre panier est vide !"); return; }
+  document.getElementById("panierSection").style.display="none";
+  document.getElementById("formulaireSection").style.display="block";
+}
+
+// Soumission du formulaire
+document.getElementById("orderForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const name = document.getElementById("fullName").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const address = document.getElementById("address").value;
+  const payment = document.getElementById("paymentMethod").value;
+
+  // Générer résumé
+  let summary="Votre commande contient :<br>";
+  let total=0;
+  cart.forEach(item=>{
+    summary+=`- ${item.name} (${item.price} FCFA)<br>`;
+    total+=item.price;
+  });
+  summary+=`<br><strong>Total : ${total} FCFA</strong><br><br>`;
+  summary+=`<strong>Nom :</strong> ${name}<br>`;
+  summary+=`<strong>Email :</strong> ${email}<br>`;
+  summary+=`<strong>Téléphone :</strong> ${phone}<br>`;
+  summary+=`<strong>Adresse :</strong> ${address}<br>`;
+  summary+=`<strong>Paiement :</strong> ${payment}`;
+
+  document.getElementById("orderSummary").innerHTML = summary;
+
+  document.getElementById("formulaireSection").style.display="none";
+  document.getElementById("commandeSection").style.display="block";
+});
+
+const searchBar = document.getElementById('searchBar');
+searchBar.addEventListener('keyup',(e)=>{
+  const query = e.target.value.toLowerCase();
+  displayProducts(products.filter(p=>p.name.toLowerCase().includes(query)));
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
